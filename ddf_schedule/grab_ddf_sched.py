@@ -72,7 +72,11 @@ def grab_ddf_sched(
         # File already exists, use local file
         print("Using file %s" % ddf_array_file)
 
-    ddf_load = np.load(ddf_array_file)
+    try:
+        ddf_load = np.load(ddf_array_file)
+    except ValueError:
+        print("Failed to read DDF file, check $s exists" % url)
+
     obs_array = ddf_load["obs_array"]
     ddf_load.close()
 
